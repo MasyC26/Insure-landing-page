@@ -1,0 +1,110 @@
+@use 'variables' as *;
+
+footer#footer {
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    padding: 2rem 4rem;
+
+    div.logo-social-links {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid $neutral-gray950;
+        padding-bottom: 3rem;
+        margin-bottom: 3.5rem;
+
+        div.social-links-container a {
+            &:not(:first-child) {
+                margin-left: 1rem;
+            }
+
+            &:active img {
+                filter: brightness(0) saturate(100%) invert(15%) sepia(6%) saturate(600%) hue-rotate(240deg) brightness(85%) contrast(90%);
+
+            }
+
+        }
+    }
+
+    div.nav-footer-container {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+
+        div.footer-links {
+            
+            &:not(:last-child) {
+                margin-right: 13rem;
+            }
+
+            p {
+                font-family: $bodyfont;
+                color: $neutral-gray700;
+                font-weight: 400;
+                margin-bottom: 1.5rem;
+            }
+
+            li {
+                list-style-type: none;
+
+                &:not(:last-child) {
+                    margin-bottom: 0.8rem;
+                }
+
+                a {
+                    text-decoration: none;
+                    color: $neutral-gray950;
+                    font-weight: 700;
+
+                    &:active {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+
+
+@media (max-width: 768px) {
+    footer#footer {
+
+
+        div.logo-social-links {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-bottom: 1.5rem;
+
+            img {
+                margin-bottom: 2rem;
+            }
+        }
+
+        div.nav-footer-container {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+
+        div.footer-links {
+    margin-right: 0; 
+    text-align: center;
+    
+
+
+        &:not(:last-child) {
+        margin-bottom: 2rem;
+        position: relative;
+        left: 100px; 
+        }
+    }
+}
+
+    }
+}

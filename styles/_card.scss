@@ -1,0 +1,59 @@
+@use "variables" as *;
+
+section.card {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 150px;
+
+
+    .card-container {
+        width: 90%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: $primary-blue950;
+        padding: 2rem 6rem;
+
+        h2 {
+            font-size: 3rem;
+            color: $neutral-gray50;
+            font-family: $headings-font;
+            font-weight: 700;
+            
+        }
+
+            button {
+                background-color: $primary-blue950;
+                color: $neutral-gray50;
+                border: 2px solid $neutral-gray50;
+                padding: 0.8rem 2rem;
+                font-family: $headings-font;
+                font-weight: 700;
+
+                &:hover {
+                    cursor: pointer;
+                }
+
+                &:active img {
+                    cursor: pointer;
+                    filter: brightness(0) saturate(100%);
+                    
+                    
+                }
+            }
+    }
+}
+
+@media (max-width: 768px) {
+    .card-container {
+        flex-direction: column;
+
+        h2 {
+            margin-bottom: 4rem;
+        }
+    }
+
+    
+}

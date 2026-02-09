@@ -1,0 +1,126 @@
+@use 'variables' as *;
+
+main#main-wrapper {
+    width: 100%;
+    height: auto;
+    background-color: $neutral-gray50;
+    background-image: url(../images/bg-pattern-intro-left-desktop.svg);
+    background-repeat: no-repeat;
+    background-position: 0px 200px;
+
+    section.hero-title {
+        width: 100%;
+        height: auto;
+        padding-top: 2rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: $primary-blue950;
+        margin-bottom: 200px;
+        
+        div.text-content {
+            width: 50%;
+            margin-right: 2rem;
+            padding-left: 0.4rem;
+            font-family: $headings-font;
+            color: $neutral-gray50;
+
+            h1 {
+                font-size: 90px;
+                font-weight: 700;
+                line-height: 80px;
+                margin-bottom: 2.5rem;
+                position: relative; 
+
+                &::before {
+                    content: "";
+                    display: block;
+                    width: 200px;              
+                    height: 3px;               
+                    background-color: $neutral-gray50; 
+                    margin-bottom: 2rem;       
+                }
+
+            }
+
+            p {
+                font-size: 16px;
+                font-weight: 100;
+                margin-bottom: 2.5rem;
+            }
+
+            button {
+                background-color: $primary-blue950;
+                color: $neutral-gray50;
+                border: 2px solid $neutral-gray50;
+                padding: 0.8rem 2rem;
+
+                &:hover {
+                    cursor: pointer;
+                }
+
+                &:active {
+                    cursor: pointer;
+                    background-color: $neutral-gray50;
+                    color: $neutral-gray950;
+                    
+                }
+            }
+        }
+        
+        div.image {
+            width: 40%;
+            
+
+            img {
+                width: 375px;
+                position: relative;
+                left: 10px;
+                bottom: -60px
+            }
+        }
+    }
+
+    
+}
+
+@media (max-width: 768px) {
+main#main-wrapper {
+    section.hero-title {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-top: 80px;
+
+    div.text-content {
+        margin: 0;
+        padding: 2rem 1.5rem;
+        width: 100%;
+
+        h1 {
+        font-size: 42px; 
+        line-height: 46px;
+
+        &::before {
+            margin: 0 auto 2rem auto; 
+        }
+        }
+
+        p {
+        font-size: 15px;
+        }
+    }
+
+    div.image {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+
+        img {
+          position: static; 
+          width: 100%;
+          
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+@use 'variables' as*;
+
+#wrapper {
+    width: 100vw;
+    height: auto;
+}
+
+header {
+    width: 100%;
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: $neutral-gray50;
+    
+
+    nav ul {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+
+        li {
+            list-style: none;
+            
+            font-weight: 400;
+            
+            &:not(:first-child) {
+                margin-left: 40px;
+            }
+
+            &:last-child a {
+                color: $neutral-gray950;
+                font-weight: 700;
+                border: 2px solid $neutral-gray950;
+                padding: 10px 25px;
+            }
+
+            &:last-child a:active {
+                background-color: $neutral-gray950;
+                color: $neutral-gray50;
+            }
+
+            &:not(:last-child) a:active {
+                color: $neutral-gray950;
+                
+
+            }
+
+            a {
+                text-decoration: none;
+                color: $neutral-gray700;
+                font-family: $bodyfont;
+                font-weight: 400;
+            }
+        }
+    }
+}
+
+
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    .close-icon {
+    display: none;
+    }
+}
+@media (max-width: 768px) {
+
+    header {
+    position: relative;
+    z-index: 1002; 
+    padding: 1.5rem;
+    
+    }
+
+
+    .nav-toggle {
+    display: block;
+    z-index: 1003;
+    }
+
+
+    nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: $neutral-gray50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: translateY(-100%);
+    transition: transform 0.4s ease;
+
+    z-index: 1001;
+    }
+
+
+    nav.active {
+    transform: translateY(0);
+    }
+
+
+    nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    }
+
+
+    nav ul li {
+    margin-left: 0 !important;
+    }
+
+
+    nav ul li a {
+    font-size: 1.3rem;
+    }
+
+
+    nav ul li:last-child a {
+    padding: 12px 28px;
+    }
+
+
+    .nav-toggle.active .hamburger-icon {
+    display: none;
+    }
+
+    .nav-toggle.active .close-icon {
+    display: inline;
+    }
+}
